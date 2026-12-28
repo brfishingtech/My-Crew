@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BR FISHING TECH – Raithi Dharmaraju | MY CREW App</title>
+  <meta name="description" content="Official portfolio of Raithi Dharmaraju, founder of BR FISHING TECH. Discover MY CREW, the Android fishing crew management and trip accounting application." />
+  <meta name="keywords" content="BR FISHING TECH, Raithi Dharmaraju, MY CREW, Fishing Crew Management App, Android App, Marine Technology" />
+  <link rel="icon" type="image/jpeg" href="https://i.postimg.cc/yddmFSFf/20261226-081223.jpg" />
+  <link rel="apple-touch-icon" href="https://i.postimg.cc/yddmFSFf/20261226-081223.jpg" />
+  
+  <!-- Google Fonts: Inter (English) & Noto Sans Telugu (Telugu) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Telugu', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#040c18',
+              900: '#071426',
+              800: '#0c203d',
+              700: '#133059',
+            },
+            ocean: {
+              500: '#0284c7',
+              400: '#0ea5e9',
+              300: '#38bdf8',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Ensure crisp Telugu rendering without clipping */
+    body.lang-te {
+      line-height: 1.75;
+    }
+    body.lang-te h1, body.lang-te h2, body.lang-te h3 {
+      line-height: 1.35;
+    }
+
+    /* Subtle marine hero gradient */
+    .hero-gradient {
+      background: radial-gradient(circle at 80% 20%, rgba(14, 165, 233, 0.16) 0%, rgba(7, 20, 38, 0) 45%),
+                  linear-gradient(135deg, #040c18 0%, #071426 55%, #0c203d 100%);
+    }
+
+    /* Hide scrollbar for mobile horizontal screenshot gallery */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Subtle Swimming Fish Animation for Marine Tech Theme */
+    @keyframes swimRight {
+      0% {
+        transform: translateX(-18vw) translateY(0);
+      }
+      50% {
+        transform: translateX(52vw) translateY(-10px);
+      }
+      100% {
+        transform: translateX(118vw) translateY(0);
+      }
+    }
+
+    @keyframes swimLeft {
+      0% {
+        transform: translateX(118vw) translateY(0) scaleX(-1);
+      }
+      50% {
+        transform: translateX(48vw) translateY(10px) scaleX(-1);
+      }
+      100% {
+        transform: translateX(-18vw) translateY(0) scaleX(-1);
+      }
+    }
+
+    .fish-swim {
+      position: absolute;
+      left: 0;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .fish-1 {
+      top: 18%;
+      opacity: 0.14;
+      animation: swimRight 26s linear infinite;
+    }
+
+    .fish-2 {
+      top: 66%;
+      opacity: 0.10;
+      animation: swimLeft 34s linear infinite;
+      animation-delay: -8s;
+    }
+
+    .fish-3 {
+      top: 44%;
+      opacity: 0.08;
+      animation: swimRight 42s linear infinite;
+      animation-delay: -18s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fish-swim {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased overflow-x-hidden">
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-navy-950/95 backdrop-blur-md border-b border-slate-800/80 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Brand -->
+        <a href="#home" class="flex items-center gap-3 group">
+          <div class="w-9 h-9 rounded-xl overflow-hidden shadow-lg shadow-cyan-500/20 border border-cyan-400/30 bg-navy-800 shrink-0">
+            <img
+              src="https://i.postimg.cc/MpCWcxKc/753241696-17892121884591971-1600182536061739571-n.jpg"
+              alt="BR FISHING TECH Logo"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <span class="font-extrabold tracking-tight text-base sm:text-lg text-white">BR FISHING TECH</span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium text-slate-300">
+          <a href="#home" class="hover:text-cyan-400 transition-colors" data-i18n="nav_home">Home</a>
+          <a href="#about" class="hover:text-cyan-400 transition-colors" data-i18n="nav_about">About Me</a>
+          <a href="#my-crew" class="hover:text-cyan-400 transition-colors" data-i18n="nav_app">MY CREW App</a>
+          <a href="#screenshots" class="hover:text-cyan-400 transition-colors" data-i18n="nav_screenshots">Screenshots</a>
+          <a href="#contact" class="hover:text-cyan-400 transition-colors" data-i18n="nav_contact">Contact</a>
+          
+          <!-- Language Switcher -->
+          <button id="langToggleDesktop" type="button" aria-label="Switch Language"
+            class="flex items-center gap-2 px-3.5 py-2 rounded-full bg-navy-800 border border-cyan-500/40 text-cyan-300 hover:bg-cyan-500 hover:text-navy-950 transition-all text-xs font-semibold">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/>
+            </svg>
+            <span class="lang-btn-text">తెలుగు</span>
+          </button>
+        </nav>
+
+        <!-- Mobile Controls -->
+        <div class="flex md:hidden items-center gap-2">
+          <button id="langToggleMobile" type="button" aria-label="Switch Language"
+            class="px-3 py-1.5 rounded-full bg-navy-800 border border-cyan-500/40 text-cyan-300 text-xs font-semibold">
+            <span class="lang-btn-text">తెలుగు</span>
+          </button>
+          <button id="mobileMenuBtn" type="button" aria-label="Open Menu"
+            class="p-2 rounded-lg text-slate-300 hover:bg-navy-800 hover:text-white transition">
+            <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+            <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-navy-900 border-t border-slate-800 px-4 pt-2 pb-5 space-y-2">
+      <a href="#home" class="mobile-nav-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-navy-800 hover:text-cyan-400 font-medium" data-i18n="nav_home">Home</a>
+      <a href="#about" class="mobile-nav-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-navy-800 hover:text-cyan-400 font-medium" data-i18n="nav_about">About Me</a>
+      <a href="#my-crew" class="mobile-nav-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-navy-800 hover:text-cyan-400 font-medium" data-i18n="nav_app">MY CREW App</a>
+      <a href="#screenshots" class="mobile-nav-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-navy-800 hover:text-cyan-400 font-medium" data-i18n="nav_screenshots">Screenshots</a>
+      <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-navy-800 hover:text-cyan-400 font-medium" data-i18n="nav_contact">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient relative overflow-hidden text-white py-16 sm:py-24 lg:py-28">
+      <!-- Subtle Marine Fish Animations (Inline SVG) -->
+      <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+        <svg class="fish-swim fish-1 w-16 sm:w-20 text-cyan-400" viewBox="0 0 64 32" fill="currentColor">
+          <path d="M2 16L14 6v7c12-7 28-8 42-2 3 1.5 5 3.5 6 5-1 1.5-3 3.5-6 5-14 6-30 5-42-2v7L2 16z"/>
+          <circle cx="48" cy="14" r="1.5" fill="#071426"/>
+        </svg>
+        <svg class="fish-swim fish-2 w-12 sm:w-16 text-ocean-300" viewBox="0 0 64 32" fill="currentColor">
+          <path d="M2 16L14 6v7c12-7 28-8 42-2 3 1.5 5 3.5 6 5-1 1.5-3 3.5-6 5-14 6-30 5-42-2v7L2 16z"/>
+          <circle cx="48" cy="14" r="1.5" fill="#071426"/>
+        </svg>
+        <svg class="fish-swim fish-3 w-10 sm:w-12 text-cyan-300" viewBox="0 0 64 32" fill="currentColor">
+          <path d="M2 16L14 6v7c12-7 28-8 42-2 3 1.5 5 3.5 6 5-1 1.5-3 3.5-6 5-14 6-30 5-42-2v7L2 16z"/>
+          <circle cx="48" cy="14" r="1.5" fill="#071426"/>
+        </svg>
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <!-- Profile Text -->
+          <div class="lg:col-span-7 text-center lg:text-left order-2 lg:order-1">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-xs sm:text-sm font-semibold mb-6">
+              <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+              <span>BR FISHING TECH</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-3">
+              RAITHI DHARMARAJU
+            </h1>
+            <p class="text-lg sm:text-2xl font-medium text-cyan-400 mb-6" data-i18n="hero_role">
+              Founder &amp; App Developer
+            </p>
+
+            <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-8" data-i18n="hero_intro">
+              Hello! I am Raithi Dharmaraju, founder of BR FISHING TECH. I focus on developing practical digital solutions, mobile applications and marine technology tools designed to support fishermen, boat owners and fishing communities.
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4">
+              <a href="#my-crew"
+                class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-ocean-500 to-cyan-400 text-navy-950 font-bold text-sm sm:text-base shadow-lg shadow-cyan-500/25 hover:brightness-110 transition text-center"
+                data-i18n="btn_explore">
+                Explore MY CREW
+              </a>
+              <a href="https://github.com/brfishingtech/My-Crew.-1.1/releases/download/Apps/MyCrew-debug.3.apk"
+                target="_blank" rel="noopener noreferrer"
+                class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-navy-800 border border-cyan-400/40 text-white font-semibold text-sm sm:text-base hover:bg-navy-700 transition text-center flex items-center justify-center gap-2">
+                <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                </svg>
+                <span data-i18n="btn_download_app">Download Application</span>
+              </a>
+              <a href="tel:+919040721920"
+                class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-white/10 border border-white/15 text-white font-semibold text-sm sm:text-base hover:bg-white/20 transition text-center"
+                data-i18n="btn_contact_me">
+                Contact Me
+              </a>
+            </div>
+          </div>
+
+          <!-- Profile Photograph -->
+          <div class="lg:col-span-5 flex justify-center order-1 lg:order-2">
+            <div class="relative w-56 h-56 sm:w-72 sm:h-72 lg:w-80 lg:h-80">
+              <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-cyan-400 to-ocean-500 blur-2xl opacity-25"></div>
+              <div class="relative w-full h-full rounded-full p-1.5 bg-gradient-to-tr from-cyan-400 via-ocean-500 to-navy-700 shadow-2xl">
+                <img
+                  src="https://i.postimg.cc/Xq1DfbGd/IMG-20261108-172054.jpg"
+                  alt="RAITHI DHARMARAJU - Founder of BR FISHING TECH"
+                  class="w-full h-full object-cover rounded-full bg-navy-800"
+                  loading="eager"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About BR FISHING TECH -->
+    <section id="about" class="py-16 sm:py-24 bg-white">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-navy-900 mb-4" data-i18n="about_heading">
+            About BR FISHING TECH
+          </h2>
+          <div class="w-20 h-1.5 bg-gradient-to-r from-ocean-500 to-cyan-400 rounded-full mx-auto"></div>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200/80 rounded-3xl p-6 sm:p-10 shadow-sm space-y-5 text-slate-700 text-base sm:text-lg leading-relaxed">
+          <p data-i18n="about_p1">
+            BR FISHING TECH is a technology initiative focused on building useful digital products and practical technology solutions for the fishing and marine industry.
+          </p>
+          <p data-i18n="about_p2">
+            Our goal is to make modern technology easier to access and use for fishermen, fishing boat owners and marine professionals.
+          </p>
+          <p data-i18n="about_p3">
+            We believe technology should solve real-world problems, simplify everyday work and create meaningful value for fishing communities.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Application – MY CREW -->
+    <section id="my-crew" class="py-16 sm:py-24 bg-slate-100/80 border-y border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Play Store Style App Header Card -->
+        <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-lg border border-slate-200/70 mb-14">
+          <div class="flex flex-col md:flex-row items-center md:items-start gap-6 sm:gap-10">
+            <!-- App Logo -->
+            <div class="shrink-0">
+              <div class="w-28 h-28 sm:w-36 sm:h-36 rounded-3xl overflow-hidden shadow-xl border border-slate-200 bg-navy-900">
+                <img
+                  src="https://i.postimg.cc/yddmFSFf/20261226-081223.jpg"
+                  alt="MY CREW Android Application Logo"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+
+            <!-- App Meta & Description -->
+            <div class="flex-1 text-center md:text-left">
+              <div class="inline-block px-3 py-1 rounded-full bg-sky-100 text-ocean-500 text-xs font-bold uppercase tracking-wider mb-3" data-i18n="featured_badge">
+                Featured Android App
+              </div>
+              <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mb-2">MY CREW</h2>
+              <p class="text-sm sm:text-base font-medium text-slate-600 mb-5">
+                <span data-i18n="app_dev_label">Developer:</span> <span class="text-navy-900 font-semibold">BR FISHING TECH</span>
+                <span class="mx-2 text-slate-300">|</span>
+                <span data-i18n="app_platform_label">Platform:</span> <span class="text-navy-900 font-semibold">Android</span>
+              </p>
+
+              <div class="space-y-3 text-slate-700 text-sm sm:text-base leading-relaxed mb-6">
+                <p data-i18n="app_desc_1">
+                  MY CREW is a fishing crew management application developed to help fishing boat owners organize trip records, calculate crew income shares, manage crew profiles and track advances and payments.
+                </p>
+                <p data-i18n="app_desc_2">
+                  The application brings important fishing trip accounting activities together in one simple interface.
+                </p>
+                <p data-i18n="app_desc_3">
+                  With MY CREW, boat owners can manage their records, review crew earnings and keep financial information organized more conveniently.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-center md:justify-start gap-3">
+                <a href="https://github.com/brfishingtech/My-Crew.-1.1/releases/download/Apps/MyCrew-debug.3.apk"
+                  target="_blank" rel="noopener noreferrer"
+                  class="px-6 py-3 rounded-xl bg-ocean-500 hover:bg-ocean-400 text-white font-bold text-sm shadow-md shadow-ocean-500/20 transition flex items-center gap-2">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                  </svg>
+                  <span data-i18n="btn_download_apk">Download MY CREW APK</span>
+                </a>
+                <a href="#screenshots"
+                  class="px-6 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 font-semibold text-sm transition"
+                  data-i18n="nav_screenshots">
+                  Screenshots
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Features Grid -->
+        <div class="text-center mb-10">
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mb-3" data-i18n="features_heading">
+            MY CREW Application Features
+          </h3>
+          <div class="w-16 h-1.5 bg-gradient-to-r from-ocean-500 to-cyan-400 rounded-full mx-auto"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+          <!-- Feature 1 -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition">
+            <div class="w-11 h-11 rounded-xl bg-sky-100 text-ocean-500 flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+            </div>
+            <h4 class="font-bold text-navy-900 text-lg mb-2" data-i18n="feat1_title">Dashboard</h4>
+            <p class="text-sm text-slate-600 leading-relaxed" data-i18n="feat1_desc">View important fishing account summaries. Track total income and other important amounts.</p>
+          </div>
+
+          <!-- Feature 2 -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition">
+            <div class="w-11 h-11 rounded-xl bg-sky-100 text-ocean-500 flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            </div>
+            <h4 class="font-bold text-navy-900 text-lg mb-2" data-i18n="feat2_title">Fishing Trip Records</h4>
+            <p class="text-sm text-slate-600 leading-relaxed" data-i18n="feat2_desc">Add, edit and manage trip records. View previous records.</p>
+          </div>
+
+          <!-- Feature 3 -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition">
+            <div class="w-11 h-11 rounded-xl bg-sky-100 text-ocean-500 flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <h4 class="font-bold text-navy-900 text-lg mb-2" data-i18n="feat3_title">Crew Management</h4>
+            <p class="text-sm text-slate-600 leading-relaxed" data-i18n="feat3_desc">Create and manage crew member profiles. Save names, photos and contact details.</p>
+          </div>
+
+          <!-- Feature 4 -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition">
+            <div class="w-11 h-11 rounded-xl bg-sky-100 text-ocean-500 flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+            </div>
+            <h4 class="font-bold text-navy-900 text-lg mb-2" data-i18n="feat4_title">Crew Income Calculation</h4>
+            <p class="text-sm text-slate-600 leading-relaxed" data-i18n="feat4_desc">Calculate individual crew income shares. Organize income distribution.</p>
+          </div>
+
+          <!-- Feature 5 -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition">
+            <div class="w-11 h-11 rounded-xl bg-sky-100 text-ocean-500 flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+            </div>
+            <h4 class="font-bold text-navy-900 text-lg mb-2" data-i18n="feat5_title">Advance Management</h4>
+            <p class="text-sm text-slate-600 leading-relaxed" data-i18n="feat5_desc">Record crew advances. Track outstanding balances.</p>
+          </div>
+
+          <!-- Feature 6 -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition">
+            <div class="w-11 h-11 rounded-xl bg-sky-100 text-ocean-500 flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <h4 class="font-bold text-navy-900 text-lg mb-2" data-i18n="feat6_title">Payment Settlement</h4>
+            <p class="text-sm text-slate-600 leading-relaxed" data-i18n="feat6_desc">Review crew payment information. Track payment status.</p>
+          </div>
+
+          <!-- Feature 7 -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition">
+            <div class="w-11 h-11 rounded-xl bg-sky-100 text-ocean-500 flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <h4 class="font-bold text-navy-900 text-lg mb-2" data-i18n="feat7_title">Financial History</h4>
+            <p class="text-sm text-slate-600 leading-relaxed" data-i18n="feat7_desc">Review previous records and financial details.</p>
+          </div>
+
+          <!-- Feature 8 -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition">
+            <div class="w-11 h-11 rounded-xl bg-sky-100 text-ocean-500 flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+            </div>
+            <h4 class="font-bold text-navy-900 text-lg mb-2" data-i18n="feat8_title">Simple User Interface</h4>
+            <p class="text-sm text-slate-600 leading-relaxed" data-i18n="feat8_desc">Easy-to-understand application interface.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- App Screenshots Gallery -->
+    <section id="screenshots" class="py-16 sm:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-navy-900 mb-3" data-i18n="screenshots_heading">
+            App Screenshots
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base" data-i18n="screenshots_sub">
+            Tap any screenshot to view it in full screen.
+          </p>
+        </div>
+
+        <!-- Horizontal swipe on mobile, 5-column grid on desktop -->
+        <div class="flex lg:grid lg:grid-cols-5 gap-5 overflow-x-auto no-scrollbar pb-4 snap-x snap-mandatory">
+          <!-- Screenshot 1 -->
+          <button type="button" onclick="openLightbox(0)" class="group snap-center shrink-0 w-60 sm:w-64 lg:w-full text-center focus:outline-none">
+            <div class="bg-navy-950 p-2 rounded-[1.75rem] shadow-lg border border-slate-300 group-hover:border-ocean-500 transition">
+              <img src="https://i.postimg.cc/NM5NQnC3/Screenshot-20261227-140043.jpg"
+                alt="MY CREW Screenshot 1 – Splash Screen"
+                class="w-full h-auto rounded-[1.35rem] object-contain bg-white" loading="lazy" />
+            </div>
+            <p class="mt-3 font-semibold text-sm text-navy-900 group-hover:text-ocean-500 transition" data-i18n="ss1_title">Splash Screen</p>
+          </button>
+
+          <!-- Screenshot 2 -->
+          <button type="button" onclick="openLightbox(1)" class="group snap-center shrink-0 w-60 sm:w-64 lg:w-full text-center focus:outline-none">
+            <div class="bg-navy-950 p-2 rounded-[1.75rem] shadow-lg border border-slate-300 group-hover:border-ocean-500 transition">
+              <img src="https://i.postimg.cc/859ZcbqV/Screenshot-20261227-140056.jpg"
+                alt="MY CREW Screenshot 2 – Dashboard"
+                class="w-full h-auto rounded-[1.35rem] object-contain bg-white" loading="lazy" />
+            </div>
+            <p class="mt-3 font-semibold text-sm text-navy-900 group-hover:text-ocean-500 transition" data-i18n="ss2_title">Dashboard</p>
+          </button>
+
+          <!-- Screenshot 3 -->
+          <button type="button" onclick="openLightbox(2)" class="group snap-center shrink-0 w-60 sm:w-64 lg:w-full text-center focus:outline-none">
+            <div class="bg-navy-950 p-2 rounded-[1.75rem] shadow-lg border border-slate-300 group-hover:border-ocean-500 transition">
+              <img src="https://i.postimg.cc/RV9cR8Qm/Screenshot-20261227-140103.jpg"
+                alt="MY CREW Screenshot 3 – Records"
+                class="w-full h-auto rounded-[1.35rem] object-contain bg-white" loading="lazy" />
+            </div>
+            <p class="mt-3 font-semibold text-sm text-navy-900 group-hover:text-ocean-500 transition" data-i18n="ss3_title">Records</p>
+          </button>
+
+          <!-- Screenshot 4 -->
+          <button type="button" onclick="openLightbox(3)" class="group snap-center shrink-0 w-60 sm:w-64 lg:w-full text-center focus:outline-none">
+            <div class="bg-navy-950 p-2 rounded-[1.75rem] shadow-lg border border-slate-300 group-hover:border-ocean-500 transition">
+              <img src="https://i.postimg.cc/j5mM2hGW/Screenshot-20261227-140106.jpg"
+                alt="MY CREW Screenshot 4 – Crew Management"
+                class="w-full h-auto rounded-[1.35rem] object-contain bg-white" loading="lazy" />
+            </div>
+            <p class="mt-3 font-semibold text-sm text-navy-900 group-hover:text-ocean-500 transition" data-i18n="ss4_title">Crew Management</p>
+          </button>
+
+          <!-- Screenshot 5 -->
+          <button type="button" onclick="openLightbox(4)" class="group snap-center shrink-0 w-60 sm:w-64 lg:w-full text-center focus:outline-none">
+            <div class="bg-navy-950 p-2 rounded-[1.75rem] shadow-lg border border-slate-300 group-hover:border-ocean-500 transition">
+              <img src="https://i.postimg.cc/k4zTGykR/Screenshot-20261227-140112.jpg"
+                alt="MY CREW Screenshot 5 – Settings and Support"
+                class="w-full h-auto rounded-[1.35rem] object-contain bg-white" loading="lazy" />
+            </div>
+            <p class="mt-3 font-semibold text-sm text-navy-900 group-hover:text-ocean-500 transition" data-i18n="ss5_title">Settings &amp; Support</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Section -->
+    <section id="download" class="py-16 sm:py-24 bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 text-white">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-3xl sm:text-4xl font-extrabold mb-4" data-i18n="dl_heading">
+          Download MY CREW
+        </h2>
+        <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto mb-10" data-i18n="dl_desc">
+          Get the MY CREW Android application and simplify your fishing crew management. Download the APK using the button below.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="https://github.com/brfishingtech/My-Crew.-1.1/releases/download/Apps/MyCrew-debug.3.apk"
+            target="_blank" rel="noopener noreferrer"
+            class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-cyan-400 to-ocean-500 text-navy-950 font-extrabold text-base sm:text-lg shadow-xl shadow-cyan-500/25 hover:brightness-110 transition flex items-center justify-center gap-3">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+            </svg>
+            <span data-i18n="btn_download_apk">Download MY CREW APK</span>
+          </a>
+
+          <a href="https://github.com/brfishingtech/My-Crew.-1.1"
+            target="_blank" rel="noopener noreferrer"
+            class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-white/10 border border-white/20 text-white font-semibold text-base hover:bg-white/20 transition flex items-center justify-center gap-2">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/>
+            </svg>
+            <span data-i18n="btn_view_repo">View GitHub Repository</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Social Media Section -->
+    <section id="contact" class="py-16 sm:py-24 bg-slate-50">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-navy-900 mb-3" data-i18n="contact_heading">
+            Let's Connect
+          </h2>
+          <p class="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto" data-i18n="contact_desc">
+            For application support, enquiries, suggestions or business opportunities, feel free to contact BR FISHING TECH.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Phone Call Card -->
+          <a href="tel:+919040721920" aria-label="Call Raithi Dharmaraju"
+            class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md hover:border-ocean-500 transition flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-ocean-500/10 text-ocean-500 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+            </div>
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wide text-slate-500" data-i18n="lbl_phone">Phone / Call Now</p>
+              <p class="font-bold text-navy-900 mt-0.5">+91 90407 21920</p>
+            </div>
+          </a>
+
+          <!-- WhatsApp -->
+          <a href="https://wa.me/919040721920" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"
+            class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md hover:border-emerald-500 transition flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+            </div>
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">WhatsApp</p>
+              <p class="font-bold text-navy-900 mt-0.5" data-i18n="lbl_whatsapp">Chat on WhatsApp</p>
+            </div>
+          </a>
+
+          <!-- YouTube -->
+          <a href="https://youtube.com/@brfishingtech?si=aVQiYNtJ6A9Yc14W" target="_blank" rel="noopener noreferrer" aria-label="BR FISHING TECH YouTube Channel"
+            class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md hover:border-red-500 transition flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-red-500/10 text-red-600 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </div>
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">YouTube</p>
+              <p class="font-bold text-navy-900 mt-0.5" data-i18n="lbl_youtube">BR FISHING TECH YouTube Channel</p>
+            </div>
+          </a>
+
+          <!-- Instagram -->
+          <a href="https://www.instagram.com/brfishingtech?cnvx=MTMzd2lkNGljMHloZw==" target="_blank" rel="noopener noreferrer" aria-label="Follow on Instagram"
+            class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md hover:border-pink-500 transition flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-pink-500/10 text-pink-600 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+            </div>
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Instagram</p>
+              <p class="font-bold text-navy-900 mt-0.5" data-i18n="lbl_instagram">Follow on Instagram</p>
+            </div>
+          </a>
+
+          <!-- GitHub -->
+          <a href="https://github.com/brfishingtech" target="_blank" rel="noopener noreferrer" aria-label="BR FISHING TECH on GitHub"
+            class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md hover:border-slate-700 transition flex items-start gap-4 sm:col-span-2 lg:col-span-2">
+            <div class="w-12 h-12 rounded-xl bg-slate-900/10 text-slate-900 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
+            </div>
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">GitHub</p>
+              <p class="font-bold text-navy-900 mt-0.5" data-i18n="lbl_github">BR FISHING TECH on GitHub</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-navy-950 text-slate-400 py-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-6 text-center md:text-left">
+        <div>
+          <p class="text-white font-extrabold text-lg">BR FISHING TECH</p>
+          <p class="text-sm text-slate-300 mt-1">RAITHI DHARMARAJU – <span data-i18n="hero_role">Founder &amp; App Developer</span></p>
+          <p class="text-sm mt-1">Contact: <a href="tel:+919040721920" class="text-cyan-400 hover:underline">+91 9040721920</a></p>
+          <p class="text-xs text-slate-500 mt-2 italic" data-i18n="footer_tagline">"Technology for the Fishing Community."</p>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-5 text-sm font-medium">
+          <a href="#home" class="hover:text-cyan-400 transition" data-i18n="nav_home">Home</a>
+          <a href="#about" class="hover:text-cyan-400 transition" data-i18n="nav_about">About Me</a>
+          <a href="#my-crew" class="hover:text-cyan-400 transition">MY CREW</a>
+          <a href="#download" class="hover:text-cyan-400 transition" data-i18n="nav_download">Download</a>
+          <a href="#contact" class="hover:text-cyan-400 transition" data-i18n="nav_contact">Contact</a>
+        </div>
+      </div>
+
+      <div class="border-t border-slate-800/80 mt-8 pt-6 text-center text-xs text-slate-500">
+        &copy; <span id="copyrightYear"></span> BR FISHING TECH. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Screenshot Lightbox Modal -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Screenshot Preview">
+    <button type="button" onclick="closeLightbox()" aria-label="Close Preview"
+      class="absolute top-4 right-4 p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+
+    <button type="button" onclick="changeSlide(-1)" aria-label="Previous Screenshot"
+      class="absolute left-3 sm:left-6 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+    </button>
+
+    <div class="max-w-sm sm:max-w-md w-full text-center">
+      <img id="lightboxImg" src="" alt="MY CREW Screenshot Preview" class="max-h-[78vh] mx-auto rounded-2xl shadow-2xl border border-white/15 bg-white" />
+      <p id="lightboxCaption" class="text-white font-semibold mt-4 text-base"></p>
+    </div>
+
+    <button type="button" onclick="changeSlide(1)" aria-label="Next Screenshot"
+      class="absolute right-3 sm:right-6 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+
+  <!-- Application Script -->
+  <script>
+    // Translations Dictionary (English & Telugu)
+    const translations = {
+      en: {
+        nav_home: "Home",
+        nav_about: "About Me",
+        nav_app: "MY CREW App",
+        nav_screenshots: "Screenshots",
+        nav_download: "Download",
+        nav_contact: "Contact",
+        hero_role: "Founder & App Developer",
+        hero_intro: "Hello! I am Raithi Dharmaraju, founder of BR FISHING TECH. I focus on developing practical digital solutions, mobile applications and marine technology tools designed to support fishermen, boat owners and fishing communities.",
+        btn_explore: "Explore MY CREW",
+        btn_download_app: "Download Application",
+        btn_contact_me: "Contact Me",
+        about_heading: "About BR FISHING TECH",
+        about_p1: "BR FISHING TECH is a technology initiative focused on building useful digital products and practical technology solutions for the fishing and marine industry.",
+        about_p2: "Our goal is to make modern technology easier to access and use for fishermen, fishing boat owners and marine professionals.",
+        about_p3: "We believe technology should solve real-world problems, simplify everyday work and create meaningful value for fishing communities.",
+        featured_badge: "Featured Android App",
+        app_dev_label: "Developer:",
+        app_platform_label: "Platform:",
+        app_desc_1: "MY CREW is a fishing crew management application developed to help fishing boat owners organize trip records, calculate crew income shares, manage crew profiles and track advances and payments.",
+        app_desc_2: "The application brings important fishing trip accounting activities together in one simple interface.",
+        app_desc_3: "With MY CREW, boat owners can manage their records, review crew earnings and keep financial information organized more conveniently.",
+        btn_download_apk: "Download MY CREW APK",
+        btn_view_repo: "View GitHub Repository",
+        features_heading: "MY CREW Application Features",
+        feat1_title: "Dashboard",
+        feat1_desc: "View important fishing account summaries. Track total income and other important amounts.",
+        feat2_title: "Fishing Trip Records",
+        feat2_desc: "Add, edit and manage trip records. View previous records.",
+        feat3_title: "Crew Management",
+        feat3_desc: "Create and manage crew member profiles. Save names, photos and contact details.",
+        feat4_title: "Crew Income Calculation",
+        feat4_desc: "Calculate individual crew income shares. Organize income distribution.",
+        feat5_title: "Advance Management",
+        feat5_desc: "Record crew advances. Track outstanding balances.",
+        feat6_title: "Payment Settlement",
+        feat6_desc: "Review crew payment information. Track payment status.",
+        feat7_title: "Financial History",
+        feat7_desc: "Review previous records and financial details.",
+        feat8_title: "Simple User Interface",
+        feat8_desc: "Easy-to-understand application interface.",
+        screenshots_heading: "App Screenshots",
+        screenshots_sub: "Tap any screenshot to view it in full screen.",
+        ss1_title: "Splash Screen",
+        ss2_title: "Dashboard",
+        ss3_title: "Records",
+        ss4_title: "Crew Management",
+        ss5_title: "Settings & Support",
+        dl_heading: "Download MY CREW",
+        dl_desc: "Get the MY CREW Android application and simplify your fishing crew management. Download the APK using the button below.",
+        contact_heading: "Let's Connect",
+        contact_desc: "For application support, enquiries, suggestions or business opportunities, feel free to contact BR FISHING TECH.",
+        lbl_phone: "Phone / Call Now",
+        lbl_whatsapp: "Chat on WhatsApp",
+        lbl_youtube: "BR FISHING TECH YouTube Channel",
+        lbl_instagram: "Follow on Instagram",
+        lbl_github: "BR FISHING TECH on GitHub",
+        footer_tagline: "\"Technology for the Fishing Community.\""
+      },
+      te: {
+        nav_home: "హోమ్",
+        nav_about: "నా గురించి",
+        nav_app: "MY CREW యాప్",
+        nav_screenshots: "స్క్రీన్‌షాట్‌లు",
+        nav_download: "డౌన్‌లోడ్",
+        nav_contact: "సంప్రదించండి",
+        hero_role: "వ్యవస్థాపకుడు & యాప్ డెవలపర్",
+        hero_intro: "నమస్కారం! నేను రాయితి ధర్మరాజు, BR FISHING TECH వ్యవస్థాపకుడిని. మత్స్యకారులు, బోటు యజమానులు మరియు ఫిషింగ్ కమ్యూనిటీకి ఉపయోగపడే మొబైల్ అప్లికేషన్లు, డిజిటల్ టూల్స్ మరియు మెరైన్ టెక్నాలజీ పరిష్కారాలను అభివృద్ధి చేయడంపై దృష్టి పెడుతున్నాను.",
+        btn_explore: "MY CREW చూడండి",
+        btn_download_app: "అప్లికేషన్ డౌన్‌లోడ్",
+        btn_contact_me: "నన్ను సంప్రదించండి",
+        about_heading: "BR FISHING TECH గురించి",
+        about_p1: "BR FISHING TECH అనేది మత్స్యకార మరియు మెరైన్ రంగానికి ఉపయోగపడే డిజిటల్ ఉత్పత్తులు, మొబైల్ అప్లికేషన్లు మరియు ఆధునిక టెక్నాలజీ పరిష్కారాలను అభివృద్ధి చేసే సంస్థ.",
+        about_p2: "మత్స్యకారులు, బోటు యజమానులు మరియు మెరైన్ రంగంలో పనిచేసే వారికి టెక్నాలజీని సులభంగా అందుబాటులోకి తీసుకురావడం మా లక్ష్యం.",
+        about_p3: "నిజ జీవిత సమస్యలకు పరిష్కారం చూపుతూ, రోజువారీ పనులను సులభతరం చేసే టెక్నాలజీని అందించడమే మా ప్రధాన ఉద్దేశం.",
+        featured_badge: "ప్రత్యేక Android యాప్",
+        app_dev_label: "డెవలపర్:",
+        app_platform_label: "ప్లాట్‌ఫారమ్:",
+        app_desc_1: "MY CREW అనేది ఫిషింగ్ బోటు యజమానులు తమ ట్రిప్ రికార్డులు, సిబ్బంది ఆదాయ వాటాలు, క్రూ ప్రొఫైల్స్, అడ్వాన్స్‌లు మరియు చెల్లింపులను సులభంగా నిర్వహించుకోవడానికి రూపొందించిన అప్లికేషన్.",
+        app_desc_2: "ఫిషింగ్ ట్రిప్‌కు సంబంధించిన ముఖ్యమైన లెక్కలన్నింటినీ ఒకే అప్లికేషన్‌లో నిర్వహించుకునేలా MY CREW రూపొందించబడింది.",
+        app_desc_3: "దీని ద్వారా బోటు యజమానులు తమ రికార్డులను సేవ్ చేసుకోవచ్చు, సిబ్బంది ఆదాయ వివరాలను తెలుసుకోవచ్చు మరియు ఆర్థిక లెక్కలను క్రమబద్ధంగా నిర్వహించుకోవచ్చు.",
+        btn_download_apk: "MY CREW APK డౌన్‌లోడ్ చేసుకోండి",
+        btn_view_repo: "GitHub రిపోజిటరీ చూడండి",
+        features_heading: "MY CREW అప్లికేషన్ ఫీచర్లు",
+        feat1_title: "డ్యాష్‌బోర్డ్",
+        feat1_desc: "ముఖ్యమైన ఫిషింగ్ ఖాతా సారాంశాలను చూడండి. మొత్తం ఆదాయం మరియు ఇతర ముఖ్యమైన మొత్తాలను ట్రాక్ చేయండి.",
+        feat2_title: "ఫిషింగ్ ట్రిప్ రికార్డులు",
+        feat2_desc: "ట్రిప్ రికార్డులను జోడించండి, సవరించండి మరియు నిర్వహించండి. మునుపటి రికార్డులను చూడండి.",
+        feat3_title: "క్రూ నిర్వహణ",
+        feat3_desc: "సిబ్బంది ప్రొఫైల్స్ సృష్టించండి మరియు నిర్వహించండి. పేర్లు, ఫోటోలు మరియు సంప్రదింపు వివరాలను సేవ్ చేయండి.",
+        feat4_title: "క్రూ ఆదాయ లెక్కింపు",
+        feat4_desc: "ప్రతి సిబ్బంది ఆదాయ వాటాలను లెక్కించండి. ఆదాయ పంపిణీని క్రమబద్ధంగా నిర్వహించండి.",
+        feat5_title: "అడ్వాన్స్ నిర్వహణ",
+        feat5_desc: "సిబ్బంది అడ్వాన్స్‌లను నమోదు చేయండి. బాకీ ఉన్న బ్యాలెన్స్‌లను ట్రాక్ చేయండి.",
+        feat6_title: "చెల్లింపు సెటిల్‌మెంట్",
+        feat6_desc: "సిబ్బంది చెల్లింపు వివరాలను సమీక్షించండి. చెల్లింపు స్థితిని ట్రాక్ చేయండి.",
+        feat7_title: "ఆర్థిక చరిత్ర",
+        feat7_desc: "మునుపటి రికార్డులు మరియు ఆర్థిక వివరాలను సమీక్షించండి.",
+        feat8_title: "సులభమైన యూజర్ ఇంటర్‌ఫేస్",
+        feat8_desc: "ఎవరైనా సులభంగా అర్థం చేసుకుని ఉపయోగించే అప్లికేషన్ ఇంటర్‌ఫేస్.",
+        screenshots_heading: "యాప్ స్క్రీన్‌షాట్‌లు",
+        screenshots_sub: "పూర్తి స్క్రీన్‌లో చూడటానికి ఏదైనా స్క్రీన్‌షాట్‌పై నొక్కండి.",
+        ss1_title: "స్ప్లాష్ స్క్రీన్",
+        ss2_title: "డ్యాష్‌బోర్డ్",
+        ss3_title: "రికార్డులు",
+        ss4_title: "క్రూ నిర్వహణ",
+        ss5_title: "సెట్టింగ్‌లు & సపోర్ట్",
+        dl_heading: "MY CREW డౌన్‌లోడ్",
+        dl_desc: "మీ ఫిషింగ్ క్రూ నిర్వహణను సులభతరం చేసుకోవడానికి MY CREW Android అప్లికేషన్‌ను క్రింది బటన్ ద్వారా డౌన్‌లోడ్ చేసుకోండి.",
+        contact_heading: "సంప్రదించండి",
+        contact_desc: "యాప్‌కు సంబంధించిన సహాయం, సందేహాలు, సలహాలు లేదా వ్యాపార వివరాల కోసం BR FISHING TECHను సంప్రదించండి.",
+        lbl_phone: "ఫోన్ / ఇప్పుడే కాల్ చేయండి",
+        lbl_whatsapp: "WhatsApp లో చాట్ చేయండి",
+        lbl_youtube: "BR FISHING TECH YouTube ఛానెల్",
+        lbl_instagram: "Instagram లో ఫాలో అవ్వండి",
+        lbl_github: "GitHub లో BR FISHING TECH",
+        footer_tagline: "\"మత్స్యకార సమాజం కోసం టెక్నాలజీ.\""
+      }
+    };
+
+    const screenshots = [
+      { url: "https://i.postimg.cc/NM5NQnC3/Screenshot-20261227-140043.jpg", key: "ss1_title" },
+      { url: "https://i.postimg.cc/859ZcbqV/Screenshot-20261227-140056.jpg", key: "ss2_title" },
+      { url: "https://i.postimg.cc/RV9cR8Qm/Screenshot-20261227-140103.jpg", key: "ss3_title" },
+      { url: "https://i.postimg.cc/j5mM2hGW/Screenshot-20261227-140106.jpg", key: "ss4_title" },
+      { url: "https://i.postimg.cc/k4zTGykR/Screenshot-20261227-140112.jpg", key: "ss5_title" }
+    ];
+
+    let currentLang = localStorage.getItem('brft_lang') || 'en';
+    let currentSlide = 0;
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('brft_lang', lang);
+      document.documentElement.lang = lang;
+      document.body.classList.toggle('lang-te', lang === 'te');
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+
+      document.querySelectorAll('.lang-btn-text').forEach(el => {
+        el.textContent = lang === 'en' ? 'తెలుగు' : 'English';
+      });
+    }
+
+    // Lightbox Controls
+    function openLightbox(index) {
+      currentSlide = index;
+      updateLightbox();
+      document.getElementById('lightbox').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function changeSlide(step) {
+      currentSlide = (currentSlide + step + screenshots.length) % screenshots.length;
+      updateLightbox();
+    }
+
+    function updateLightbox() {
+      const item = screenshots[currentSlide];
+      document.getElementById('lightboxImg').src = item.url;
+      document.getElementById('lightboxCaption').textContent = translations[currentLang][item.key];
+    }
+
+    // Initialize Page
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('copyrightYear').textContent = new Date().getFullYear();
+      applyLanguage(currentLang);
+
+      // Language Switchers
+      document.getElementById('langToggleDesktop').addEventListener('click', () => {
+        applyLanguage(currentLang === 'en' ? 'te' : 'en');
+      });
+      document.getElementById('langToggleMobile').addEventListener('click', () => {
+        applyLanguage(currentLang === 'en' ? 'te' : 'en');
+      });
+
+      // Mobile Menu Toggle
+      const menuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const iconOpen = document.getElementById('menuIconOpen');
+      const iconClose = document.getElementById('menuIconClose');
+
+      function toggleMenu(forceClose = false) {
+        const isHidden = forceClose ? false : mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden', !isHidden);
+        iconOpen.classList.toggle('hidden', isHidden);
+        iconClose.classList.toggle('hidden', !isHidden);
+      }
+
+      menuBtn.addEventListener('click', () => toggleMenu());
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => toggleMenu(true));
+      });
+
+      // Keyboard navigation for Lightbox
+      document.addEventListener('keydown', (e) => {
+        const lb = document.getElementById('lightbox');
+        if (lb.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowRight') changeSlide(1);
+        if (e.key === 'ArrowLeft') changeSlide(-1);
+      });
+    });
+  </script>
+</body>
+</html>
